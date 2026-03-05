@@ -1,21 +1,29 @@
-const { Client, GatewayIntentBits, ActivityType } = require('discord.js');
+const { Client, GatewayIntentBits, ActivityType } = require("discord.js");
 
 const client = new Client({
   intents: [GatewayIntentBits.Guilds]
 });
 
-client.once('ready', () => {
+const GUILD_ID = "1478061316332851355";
+
+client.once("ready", () => {
   console.log(`Logged in as ${client.user.tag}`);
 
   let i = 0;
 
   setInterval(() => {
 
-    const members = client.guilds.cache.reduce((a,g)=>a+g.memberCount,0);
+    const guild = client.guilds.cache.get(GUILD_ID);
+
+    let memberCount = "0";
+
+    if (guild) {
+      memberCount = guild.memberCount;
+    }
 
     const statuses = [
       { type: ActivityType.Playing, text: "discord.gg/PLBHRP" },
-      { type: ActivityType.Watching, text: `${members} members` },
+      { type: ActivityType.Watching, text: `${memberCount} members` },
       { type: ActivityType.Playing, text: "Managing PLBHRP" }
     ];
 
@@ -24,7 +32,7 @@ client.once('ready', () => {
     client.user.setActivity(status.text, { type: status.type });
 
     i++;
-    if(i >= statuses.length) i = 0;
+    if (i >= statuses.length) i = 0;
 
   }, 5000);
 
